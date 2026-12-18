@@ -79,6 +79,21 @@
   .graph img { width: 100%; border: 1px solid var(--line); border-radius: 10px; display: block; }
   .graph figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 6px; }
   .card .media { aspect-ratio: 16/9; }
+  .overview { padding-bottom: 56px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 14px; }
+  .tile { color: var(--text); font-size: 14px; font-weight: 500; }
+  .tile:hover { text-decoration: none; }
+  .tile .media { margin-bottom: 8px; transition: border-color .2s, transform .2s; }
+  .tile:hover .media { border-color: var(--accent); transform: translateY(-2px); }
+  .summary { font-size: 17px; max-width: 760px; margin-top: 18px; }
+  details { margin-top: 14px; }
+  details summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); list-style: none; display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before { content: '+ '; }
+  details[open] summary::before { content: '− '; }
+  details[open] summary { margin-bottom: 4px; }
+  section.feature { scroll-margin-top: 64px; }
+  @media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
   footer { border-top: 1px solid var(--line); padding: 64px 0; }
   footer h2 { font-size: 28px; margin-bottom: 12px; }
   footer p { color: var(--muted); }
@@ -120,65 +135,91 @@
 
 <main>
 
+  <section class="wrap overview">
+    <div class="eyebrow">Highlights</div>
+    <div class="tiles">
+      <a class="tile" href="#potion"><div class="media"><video src="assets/potion.mp4" autoplay muted loop playsinline></video></div><span>Potion with Moving Liquid</span></a>
+      <a class="tile" href="#dissolve"><div class="media"><video src="assets/dissolve.mp4" autoplay muted loop playsinline></video></div><span>Dissolve Shader</span></a>
+      <a class="tile" href="#barrier"><div class="media"><video src="assets/barrier.mp4" autoplay muted loop playsinline></video></div><span>Sci-Fi Energy Barrier</span></a>
+      <a class="tile" href="#water"><div class="media"><video src="assets/water.mp4" autoplay muted loop playsinline></video></div><span>Cartoon Water</span></a>
+    </div>
+  </section>
+
   <div id="shaders" class="section-head wrap">
     <h2>Shaders &amp; VFX</h2>
     <p>Effects built in Unity Shader Graph (URP). Each one notes how it works and what I learned building it.</p>
   </div>
 
-  <section class="feature wrap">
+  <section class="feature wrap" id="potion">
     <h3>Potion with Moving Liquid</h3>
     <div class="meta">3 Shader Graphs (Liquid, Glass, Cork) + C# script · URP Lit · Bottle &amp; cork modeled in Blender</div>
     <div class="media" data-placeholder="assets/potion.mp4">
       <video src="assets/potion.mp4" autoplay muted loop playsinline></video>
     </div>
+    <p class="summary">Liquid that stays level and sloshes as the bottle moves, driven by a C# script, inside a refractive glass bottle. I modeled the bottle and cork in Blender.</p>
+    <details>
+      <summary>Show breakdown</summary>
     <div class="breakdown">
       <div><h4>Goal</h4><p>A potion bottle whose liquid stays level and sloshes when the bottle moves or rotates, inside a glass bottle that bends the scene behind it.</p></div>
       <div><h4>How it works</h4><p><strong>Liquid:</strong> the shader takes each pixel's world position relative to the object's center and compares its height to a <em>FillAmount</em> slider (Remap + Step). Everything above the fill line is cut away with alpha clipping, so the surface stays flat however the bottle rotates. <em>WobbleX / WobbleZ</em> values, set from a C# script as the bottle moves, tilt that cut plane (Rotate About Axis), and an x² term curves it like real water. Is Front Face + Branch gives the inner faces a separate top color, which fakes the liquid surface. A scrolling Voronoi pattern adds rising bubbles, and a Fresnel term shapes the color toward the edges.</p><p><strong>Glass:</strong> a transparent shader that samples Scene Color with screen UVs offset by a noise-based normal, so the background looks refracted. A Reflection Probe sample feeds Emission for reflections.</p><p><strong>Cork:</strong> a simple textured Lit material.</p><p><strong>Modeling:</strong> I modeled the glass bottle and the cork myself in Blender, UV-unwrapped them and exported them to Unity.</p></div>
       <div><h4>What I learned</h4><ul><li>World space vs. object space, and why the liquid needs world-space height</li><li>How a C# script drives shader properties at runtime (the wobble)</li><li>Alpha clipping to cut geometry instead of making it transparent</li><li>Front vs. back faces as a cheap way to fake a surface</li><li>Refraction with Scene Color + screen position, and the Reflection Probe node</li><li>Modeling and UV-unwrapping my own meshes in Blender and bringing them into Unity</li></ul></div>
     </div>
     <div class="nodes"><span class="tag">Position (World)</span><span class="tag">Object</span><span class="tag">Remap</span><span class="tag">Step</span><span class="tag">Rotate About Axis</span><span class="tag">Is Front Face</span><span class="tag">Branch</span><span class="tag">Voronoi</span><span class="tag">Time</span><span class="tag">Fresnel Effect</span><span class="tag">Scene Color</span><span class="tag">Screen Position</span><span class="tag">Normal From Height</span><span class="tag">Reflection Probe</span></div>
+    </details>
   </section>
 
-  <section class="feature wrap">
+  <section class="feature wrap" id="dissolve">
     <h3>Dissolve Shader</h3>
     <div class="meta">Shader Graph · URP Lit · Transparent</div>
     <div class="media" data-placeholder="assets/dissolve.mp4">
       <video src="assets/dissolve.mp4" autoplay muted loop playsinline></video>
     </div>
+    <p class="summary">Any object burns away with a colored edge. One <em>Cutoff</em> slider drives a noise mask, so the whole effect is easy to animate or trigger from code.</p>
+    <details>
+      <summary>Show breakdown</summary>
     <div class="breakdown">
       <div><h4>Goal</h4><p>Make any object dissolve away with a colored burning edge, for example for an enemy death or a teleport, all controlled by one value.</p></div>
       <div><h4>How it works</h4><p>A Simple Noise texture is compared against a <em>Cutoff</em> slider with a Step node. Wherever the noise is above the cutoff, alpha becomes 0 and the surface disappears. A second Step uses <em>Cutoff − EdgeSize</em>, and subtracting the two masks leaves a thin band right at the dissolving border. That band is multiplied by an HDR <em>EdgeColor</em>, the rest gets the <em>MainColor</em> (Subtract + Clamp so the two don't overlap), and both are added together. Animating Cutoff from 0 to 1 plays the whole effect.</p></div>
       <div><h4>What I learned</h4><ul><li>Using noise as a mask to drive an effect</li><li>Step to turn a gradient into a hard black/white mask</li><li>Building an edge by subtracting two masks with a small offset</li><li>Exposing one parameter (Cutoff) so the effect is easy to animate or control from code</li><li>Rendering both faces so the inside stays visible while dissolving</li></ul></div>
     </div>
     <div class="nodes"><span class="tag">Simple Noise</span><span class="tag">Step</span><span class="tag">Subtract</span><span class="tag">Multiply</span><span class="tag">Clamp</span><span class="tag">Add</span></div>
+    </details>
   </section>
 
-  <section class="feature wrap">
+  <section class="feature wrap" id="barrier">
     <h3>Sci-Fi Energy Barrier</h3>
     <div class="meta">Shader Graph · URP Unlit · Sub Graphs · Barrier mesh modeled in Blender</div>
     <div class="media" data-placeholder="assets/barrier.mp4">
       <video src="assets/barrier.mp4" autoplay muted loop playsinline></video>
     </div>
+    <p class="summary">A layered sci-fi force field: hexagon pattern, radial mask, glowing border and flowing energy waves, on a barrier mesh I modeled in Blender.</p>
+    <details>
+      <summary>Show breakdown</summary>
     <div class="breakdown">
       <div><h4>Goal</h4><p>A sci-fi force field with a hexagon pattern, a glowing border and moving energy waves across it.</p></div>
       <div><h4>How it works</h4><p>The graph is built in grouped layers that are added together. <strong>Dots pattern:</strong> a hexagon Sub Graph tiled across the surface, broken up by Simple Noise and a scrolling Gradient Noise. <strong>Mask:</strong> Polar Coordinates give the distance from the center, raised to a power (<em>MaskPower</em>) so the pattern is strongest toward the edges. <strong>Border:</strong> a border texture tinted with <em>BorderColor</em>. <strong>Energy:</strong> several noise layers scroll in different directions over time (<em>EnergySpeed</em>, <em>SecEnergySpeed</em>), one distorting the UVs of the next, which creates the flowing lightning-like lines.</p><p><strong>Modeling:</strong> I modeled the curved barrier mesh myself in Blender and UV-unwrapped it so the pattern and border map cleanly onto it, then exported it to Unity.</p></div>
       <div><h4>What I learned</h4><ul><li>Organizing a big graph into groups and reusable Sub Graphs</li><li>Layering several effects and combining them with Add</li><li>Polar Coordinates for radial masks, and Power to control falloff</li><li>UV distortion: using one noise to push the coordinates of another</li><li>Exposing lots of parameters so artists can tune the look</li><li>Modeling a mesh in Blender with UVs laid out for a specific shader</li></ul></div>
     </div>
     <div class="nodes"><span class="tag">Sub Graph (Hexagon)</span><span class="tag">Simple Noise</span><span class="tag">Gradient Noise</span><span class="tag">Tiling And Offset</span><span class="tag">Time</span><span class="tag">Polar Coordinates</span><span class="tag">Power</span><span class="tag">Fraction</span><span class="tag">Remap</span><span class="tag">Sample Texture 2D</span></div>
+    </details>
   </section>
 
-  <section class="feature wrap">
+  <section class="feature wrap" id="water">
     <h3>Cartoon Water</h3>
     <div class="meta">Shader Graph · URP Lit · Transparent</div>
     <div class="media" data-placeholder="assets/water.mp4">
       <video src="assets/water.mp4" autoplay muted loop playsinline></video>
     </div>
+    <p class="summary">Stylized water with animated caustic-like ripples, plus vertex waves that move the mesh itself.</p>
+    <details>
+      <summary>Show breakdown</summary>
     <div class="breakdown">
       <div><h4>Goal</h4><p>Stylized water with bright animated caustic-like ripples and a gently moving surface.</p></div>
       <div><h4>How it works</h4><p><strong>Ripples:</strong> a Voronoi pattern (on UVs bent with Radial Shear) whose angle offset animates over time, so the cells keep shifting. Raising it to a power (<em>RippleSlimness</em>) turns the cells into thin bright lines, which are tinted with an HDR <em>RippleColor</em> and added on top of the <em>BaseColor</em>. <strong>Waves:</strong> in the vertex stage, a scrolling Gradient Noise pushes the vertices along their normals, so the mesh itself moves up and down.</p></div>
       <div><h4>What I learned</h4><ul><li>Vertex displacement: changing the mesh shape in the shader</li><li>Animating Voronoi with Time to fake caustics</li><li>Using Power to sharpen a soft pattern into thin lines</li><li>HDR colors for bright highlights</li></ul></div>
     </div>
     <div class="nodes"><span class="tag">Voronoi</span><span class="tag">Radial Shear</span><span class="tag">Power</span><span class="tag">Gradient Noise</span><span class="tag">Tiling And Offset</span><span class="tag">Normal Vector</span><span class="tag">Position</span><span class="tag">Time</span></div>
+    </details>
   </section>
 
   <div id="games" class="section-head wrap">
