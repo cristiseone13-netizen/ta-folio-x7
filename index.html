@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Keeps search engines from indexing this page -->
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>YOUR NAME · Technical Artist</title>
+<title>YOUR NAME · Technical Artist Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,7 @@
   body { background: var(--bg); color: var(--text); font: 16px/1.65 'Inter', system-ui, sans-serif; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
   nav { position: sticky; top: 0; z-index: 10; background: rgba(13,15,18,.85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
@@ -31,34 +31,52 @@
   nav .links a { color: var(--muted); margin-left: 24px; font-size: 14px; }
   nav .links a:hover { color: var(--text); text-decoration: none; }
 
-  header { padding: 96px 0 64px; }
+  header { padding: 96px 0 56px; }
   .eyebrow { font-family: var(--mono); color: var(--accent); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
   h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.1; margin: 12px 0 20px; font-weight: 700; }
-  header p { color: var(--muted); max-width: 620px; font-size: 18px; }
-  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  header p { color: var(--muted); max-width: 660px; font-size: 18px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
   .tag { font-family: var(--mono); font-size: 12px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
 
-  section.project { padding: 64px 0; border-top: 1px solid var(--line); }
-  .project h2 { font-size: 28px; margin-bottom: 6px; }
-  .project .meta { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+  .section-head { padding: 64px 0 8px; border-top: 1px solid var(--line); }
+  .section-head h2 { font-size: 32px; }
+  .section-head p { color: var(--muted); max-width: 660px; margin-top: 6px; }
+
   .media { position: relative; aspect-ratio: 16/9; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-  .media::before { content: attr(data-placeholder); position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .media::before { content: attr(data-placeholder); position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; color: var(--muted); }
   .media video, .media img { position: relative; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+
+  /* Featured breakdowns */
+  .feature { padding: 48px 0; }
+  .feature h3 { font-size: 26px; margin-bottom: 4px; }
+  .meta { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+  .breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
   .breakdown div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
-  .breakdown h3 { font-family: var(--mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+  .breakdown h4 { font-family: var(--mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
   .breakdown p { color: var(--muted); font-size: 15px; }
-  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 20px; }
-  .gallery .media { aspect-ratio: 4/3; }
-  .project .links { margin-top: 20px; font-family: var(--mono); font-size: 14px; }
-  .project .links a { margin-right: 20px; }
+
+  /* Card grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; padding: 32px 0 64px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .card .media { border: 0; border-radius: 0; border-bottom: 1px solid var(--line); }
+  .card .body { padding: 20px; flex: 1; }
+  .card h3 { font-size: 19px; margin-bottom: 4px; }
+  .card .meta { margin-bottom: 12px; font-size: 12px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .card p + p { margin-top: 10px; }
+  .card strong { color: var(--text); font-weight: 500; }
+  .card .links { margin-top: 14px; font-family: var(--mono); font-size: 13px; }
+  .card .links a { margin-right: 16px; }
+
+  .note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 24px; margin: 8px 0 64px; color: var(--muted); }
+  .note strong { color: var(--text); }
 
   footer { border-top: 1px solid var(--line); padding: 64px 0; }
   footer h2 { font-size: 28px; margin-bottom: 12px; }
   footer p { color: var(--muted); }
   footer .contact { margin-top: 16px; font-family: var(--mono); display: flex; gap: 24px; flex-wrap: wrap; }
 
-  @media (max-width: 720px) {
+  @media (max-width: 760px) {
     .breakdown { grid-template-columns: 1fr; }
     nav .links { display: none; }
   }
@@ -70,97 +88,165 @@
   <div class="wrap">
     <span class="logo">your_name.tech_art</span>
     <div class="links">
-      <a href="#work">Work</a>
+      <a href="#shaders">Shaders &amp; VFX</a>
+      <a href="#games">Learning projects</a>
       <a href="#contact">Contact</a>
-      <a href="assets/CV.pdf">CV</a>
     </div>
   </div>
 </nav>
 
 <header class="wrap">
-  <div class="eyebrow">Junior Technical Artist · Unity</div>
+  <div class="eyebrow">Aspiring Technical Artist · Unity</div>
   <h1>YOUR NAME</h1>
-  <p>I build shaders, VFX and editor tools in Unity, and I make sure they look good and run well. Replace this line with one or two sentences about what you enjoy most.</p>
-  <div class="skills">
+  <p>I'm learning technical art in Unity, mainly shaders and real-time VFX. I learn by building: I follow tutorials, take them apart to understand why they work, and then experiment with my own variations.</p>
+  <div class="tags">
     <span class="tag">Shader Graph</span>
-    <span class="tag">HLSL</span>
-    <span class="tag">VFX Graph</span>
-    <span class="tag">URP / HDRP</span>
-    <span class="tag">C# Editor Tools</span>
-    <span class="tag">Profiling &amp; Optimization</span>
-    <span class="tag">Blender</span>
+    <span class="tag">Unity VFX / Particle System</span>
+    <span class="tag">URP</span>
+    <span class="tag">C# scripting</span>
+    <span class="tag">Post-processing (Bloom)</span>
+    <span class="tag">2D &amp; 3D Unity</span>
   </div>
 </header>
 
-<main id="work">
+<main>
 
-  <!-- ============ PROJECT 1 (copy this whole <section> for each project) ============ -->
-  <section class="project wrap">
-    <h2>Stylized Water Shader</h2>
-    <div class="meta">Shader Graph + HLSL · URP · Unity 2022.3</div>
+  <!-- ===================== SHADERS & VFX ===================== -->
+  <div id="shaders" class="section-head wrap">
+    <h2>Shaders &amp; VFX</h2>
+    <p>Effects built in Shader Graph and Unity's VFX tools. Each one notes how it works and what I learned building it.</p>
+  </div>
 
-    <!-- Put a short looping MP4 (10–30s, under ~10MB) in assets/ and set src below -->
-    <div class="media" data-placeholder="assets/project1.mp4">
-      <video src="assets/project1.mp4" autoplay muted loop playsinline></video>
+  <!-- Featured 1: Potion -->
+  <section class="feature wrap">
+    <h3>Potion with Moving Liquid</h3>
+    <div class="meta">Shader Graph + C# script · URP</div>
+    <div class="media" data-placeholder="assets/potion.mp4">
+      <video src="assets/potion.mp4" autoplay muted loop playsinline></video>
     </div>
-
     <div class="breakdown">
-      <div><h3>Problem</h3><p>What were you trying to achieve? E.g. readable, stylized water that works on mobile.</p></div>
-      <div><h3>Approach</h3><p>How did you build it? Depth fade, scrolling normals, foam from depth intersection, a custom lighting function…</p></div>
-      <div><h3>Result</h3><p>What came out of it? Numbers help: one pass, 0.3ms on target hardware, artist-friendly material parameters.</p></div>
-    </div>
-
-    <!-- Node graph screenshots, before/after, wireframes -->
-    <div class="gallery">
-      <div class="media" data-placeholder="assets/project1-graph.png"><img src="assets/project1-graph.png" alt="Shader Graph setup" onerror="this.remove()"></div>
-      <div class="media" data-placeholder="assets/project1-detail.png"><img src="assets/project1-detail.png" alt="Close-up detail" onerror="this.remove()"></div>
-    </div>
-
-    <div class="links">
-      <a href="https://github.com/YOUR_USERNAME/REPO">→ Source on GitHub</a>
+      <div><h4>Goal</h4><p>A bottle whose liquid stays level and sloshes when the bottle moves or rotates, like real liquid would.</p></div>
+      <div><h4>How it works</h4><p>The shader compares each pixel's world-space height to a fill level and cuts away everything above it, so the surface stays flat however the bottle is rotated. A C# script tracks the bottle's movement and rotation and sends "wobble" values to the material, which tilt the surface and slowly settle back.</p></div>
+      <div><h4>What I learned</h4><p>How a script and a shader talk to each other through material properties, and the difference between object space and world space in a shader.</p></div>
     </div>
   </section>
 
-  <!-- ============ PROJECT 2 ============ -->
-  <section class="project wrap">
-    <h2>Level Prop Placement Tool</h2>
-    <div class="meta">C# Editor Tool · Custom EditorWindow · Unity 2022.3</div>
-
-    <div class="media" data-placeholder="assets/project2.mp4">
-      <video src="assets/project2.mp4" autoplay muted loop playsinline></video>
+  <!-- Featured 2: Dissolve -->
+  <section class="feature wrap">
+    <h3>Dissolve Shader</h3>
+    <div class="meta">Shader Graph · URP</div>
+    <div class="media" data-placeholder="assets/dissolve.mp4">
+      <video src="assets/dissolve.mp4" autoplay muted loop playsinline></video>
     </div>
-
     <div class="breakdown">
-      <div><h3>Problem</h3><p>Which workflow pain did artists have? E.g. scattering props by hand took hours.</p></div>
-      <div><h3>Approach</h3><p>Brush-based scatter with random rotation/scale, surface alignment, undo support, prefab palettes.</p></div>
-      <div><h3>Result</h3><p>How much time did it save? What did testers say?</p></div>
-    </div>
-
-    <div class="links">
-      <a href="https://github.com/YOUR_USERNAME/REPO">→ Source on GitHub</a>
+      <div><h4>Goal</h4><p>Make an object burn or fade away with a glowing edge, e.g. for an enemy death or a teleport.</p></div>
+      <div><h4>How it works</h4><p>A noise texture is compared against a "dissolve amount" value. Pixels below the threshold are clipped with alpha clipping, and a thin band just above it gets an emissive color, which creates the glowing edge. Animating one value drives the whole effect.</p></div>
+      <div><h4>What I learned</h4><p>Using noise as a mask, alpha clipping vs. transparency, and exposing a single parameter so the effect is easy to animate or control from code.</p></div>
     </div>
   </section>
 
-  <!-- ============ PROJECT 3 ============ -->
-  <section class="project wrap">
-    <h2>Magic Impact VFX</h2>
-    <div class="meta">VFX Graph · Custom shaders · HDRP</div>
+  <!-- Grid of other effects -->
+  <div class="grid wrap">
 
-    <div class="media" data-placeholder="assets/project3.mp4">
-      <video src="assets/project3.mp4" autoplay muted loop playsinline></video>
+    <div class="card">
+      <div class="media" data-placeholder="assets/hologram.mp4"><video src="assets/hologram.mp4" autoplay muted loop playsinline></video></div>
+      <div class="body">
+        <h3>Hologram</h3>
+        <div class="meta">Shader Graph · Transparent</div>
+        <p><strong>How it works:</strong> A Fresnel effect makes the edges glow brighter than the center, and scrolling scanlines are made by moving a pattern over the object's position over time. Transparency and emission give the "projected" look.</p>
+        <p><strong>Learned:</strong> Fresnel, time-based scrolling and transparent render settings.</p>
+      </div>
     </div>
 
-    <div class="breakdown">
-      <div><h3>Problem</h3><p>What did the effect need to communicate in gameplay?</p></div>
-      <div><h3>Approach</h3><p>Layers, textures, timing and how you kept overdraw under control.</p></div>
-      <div><h3>Result</h3><p>Final look, particle counts and performance cost.</p></div>
+    <div class="card">
+      <div class="media" data-placeholder="assets/glow.mp4"><video src="assets/glow.mp4" autoplay muted loop playsinline></video></div>
+      <div class="body">
+        <h3>Glow / Emission</h3>
+        <div class="meta">Shader Graph · Post-processing</div>
+        <p><strong>How it works:</strong> HDR emission colors push values above 1, and the Bloom post-processing effect turns those bright values into a glow.</p>
+        <p><strong>Learned:</strong> HDR color, how bloom thresholds work, and setting up a URP post-processing volume.</p>
+      </div>
     </div>
 
-    <div class="links">
-      <a href="https://github.com/YOUR_USERNAME/REPO">→ Source on GitHub</a>
-      <a href="https://YOUR_NAME.itch.io/GAME">→ Play in browser</a>
+    <div class="card">
+      <div class="media" data-placeholder="assets/flag.mp4"><video src="assets/flag.mp4" autoplay muted loop playsinline></video></div>
+      <div class="body">
+        <h3>Wind Flag</h3>
+        <div class="meta">Shader Graph · Vertex displacement</div>
+        <p><strong>How it works:</strong> The shader moves the mesh's vertices with a sine wave or noise over time. The UVs act as a mask so the side attached to the pole stays still and the free end moves the most.</p>
+        <p><strong>Learned:</strong> Vertex vs. fragment stages, and why the mesh needs enough subdivisions to bend smoothly.</p>
+      </div>
     </div>
-  </section>
+
+    <div class="card">
+      <div class="media" data-placeholder="assets/fire.mp4"><video src="assets/fire.mp4" autoplay muted loop playsinline></video></div>
+      <div class="body">
+        <h3>Fire VFX</h3>
+        <div class="meta">Particles + Shader Graph</div>
+        <p><strong>How it works:</strong> Particles rise and fade, using a shader with scrolling noise that distorts the flame shape, plus a color gradient from bright core to dark tips.</p>
+        <p><strong>Learned:</strong> Particle lifetime/color/size curves and combining particles with custom shaders.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="media" data-placeholder="assets/barrier.mp4"><video src="assets/barrier.mp4" autoplay muted loop playsinline></video></div>
+      <div class="body">
+        <h3>Sci-Fi Barrier</h3>
+        <div class="meta">Shader Graph · Transparent</div>
+        <p><strong>How it works:</strong> A Fresnel rim, a scrolling pattern texture, and a glow wherever the barrier intersects other objects, found using the scene depth.</p>
+        <p><strong>Learned:</strong> Reading the depth texture to detect intersections, and layering several effects in one shader.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="media" data-placeholder="assets/water.mp4"><video src="assets/water.mp4" autoplay muted loop playsinline></video></div>
+      <div class="body">
+        <h3>Cartoon Water</h3>
+        <div class="meta">Shader Graph · Stylized</div>
+        <p><strong>How it works:</strong> Color changes from shallow to deep based on depth, foam appears near shorelines and objects, and scrolling noise creates moving ripples.</p>
+        <p><strong>Learned:</strong> Depth-based effects and getting a stylized, readable look instead of a realistic one.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================== LEARNING PROJECTS ===================== -->
+  <div id="games" class="section-head wrap">
+    <h2>Learning projects</h2>
+    <p>Small games I made while learning Unity's interface, physics, scripting and 2D/3D workflows.</p>
+  </div>
+
+  <div class="grid wrap">
+
+    <div class="card">
+      <div class="media" data-placeholder="assets/snow-surfer.mp4"><video src="assets/snow-surfer.mp4" autoplay muted loop playsinline></video></div>
+      <div class="body">
+        <h3>Snow Surfer</h3>
+        <div class="meta">Unity 2D · C# · Physics</div>
+        <p>Choose one of two characters and ride down a snowy slope, spinning in the air to score points before the finish line.</p>
+        <p><strong>Learned:</strong> Rigidbody physics, player input, character selection, scoring, scene flow and particle effects.</p>
+        <div class="links"><!-- <a href="https://github.com/...">→ Source</a> --></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="media" data-placeholder="assets/tilevania.mp4"><video src="assets/tilevania.mp4" autoplay muted loop playsinline></video></div>
+      <div class="body">
+        <h3>TileVania</h3>
+        <div class="meta">Unity 2D · Tilemaps · C#</div>
+        <p>A 2D platformer: jump across platforms, collect coins, and avoid the monsters, because touching one means death.</p>
+        <p><strong>Learned:</strong> Tilemaps, sprite animation, collisions and triggers, enemy behavior, pickups and game state.</p>
+        <div class="links"><!-- <a href="https://github.com/...">→ Source</a> --></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="wrap">
+    <div class="note">
+      <strong>How I learn:</strong> Most of these projects started from tutorials, some combined with my own research. I used them to learn how Unity works, and for each one I made sure I understood <em>why</em> each step is there, so I can explain it and build on it. My next step is to make effects that are fully my own design.
+    </div>
+  </div>
 
 </main>
 
@@ -170,7 +256,7 @@
   <div class="contact">
     <a href="mailto:you@example.com">you@example.com</a>
     <a href="https://www.linkedin.com/in/YOUR_PROFILE">LinkedIn</a>
-    <a href="https://github.com/YOUR_USERNAME">GitHub</a>
+    <a href="https://github.com/cristiseone13-netizen">GitHub</a>
   </div>
 </footer>
 
