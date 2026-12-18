@@ -19,7 +19,7 @@
    `https://YOUR_USERNAME.github.io/ta-folio-x7/`
 
 ## Adding your content
-- Put videos in `assets/` with these exact names: `potion.mp4`, `dissolve.mp4`, `hologram.mp4`, `glow.mp4`, `flag.mp4`, `fire.mp4`, `barrier.mp4`, `water.mp4`, `snow-surfer.mp4`, `tilevania.mp4`.
+- Videos live in `assets/`: `potion.mp4`, `dissolve.mp4`, `barrier.mp4`, `water.mp4`, `snow-surfer.mp4`, `tilevania.mp4`.
 - Keep videos short and small (under ~10 MB, H.264 MP4, no audio).
   Files over 100 MB can't go on GitHub.
 - To add a project, copy one whole `<section class="project wrap">…</section>` block in `index.html`.

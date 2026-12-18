@@ -31,14 +31,14 @@
   nav .links a { color: var(--muted); margin-left: 24px; font-size: 14px; }
   nav .links a:hover { color: var(--text); text-decoration: none; }
 
-  header { padding: 96px 0 56px; }
+  header.wrap { padding: 96px 24px 56px; }
   .eyebrow { font-family: var(--mono); color: var(--accent); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
   h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.1; margin: 12px 0 20px; font-weight: 700; }
   header p { color: var(--muted); max-width: 660px; font-size: 18px; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
   .tag { font-family: var(--mono); font-size: 12px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
 
-  .section-head { padding: 64px 0 8px; border-top: 1px solid var(--line); }
+  .section-head.wrap { padding: 64px 24px 8px; border-top: 1px solid var(--line); }
   .section-head h2 { font-size: 32px; }
   .section-head p { color: var(--muted); max-width: 660px; margin-top: 6px; }
 
@@ -71,6 +71,14 @@
   .note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 24px; margin: 8px 0 64px; color: var(--muted); }
   .note strong { color: var(--text); }
 
+  .nodes { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .nodes .tag { font-size: 11px; }
+  .breakdown ul, .card ul { color: var(--muted); font-size: 15px; padding-left: 18px; }
+  .breakdown li, .card li { margin: 3px 0; }
+  .graph { margin-top: 20px; }
+  .graph img { width: 100%; border: 1px solid var(--line); border-radius: 10px; display: block; }
+  .graph figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .card .media { aspect-ratio: 16/9; }
   footer { border-top: 1px solid var(--line); padding: 64px 0; }
   footer h2 { font-size: 28px; margin-bottom: 12px; }
   footer p { color: var(--muted); }
@@ -101,119 +109,81 @@
   <p>I'm learning technical art in Unity, mainly shaders and real-time VFX. I learn by building: I follow tutorials, take them apart to understand why they work, and then experiment with my own variations.</p>
   <div class="tags">
     <span class="tag">Shader Graph</span>
-    <span class="tag">Unity VFX / Particle System</span>
+    <span class="tag">Particle System</span>
     <span class="tag">URP</span>
     <span class="tag">C# scripting</span>
-    <span class="tag">Post-processing (Bloom)</span>
+    <span class="tag">Cinemachine</span>
     <span class="tag">2D &amp; 3D Unity</span>
   </div>
 </header>
 
 <main>
 
-  <!-- ===================== SHADERS & VFX ===================== -->
   <div id="shaders" class="section-head wrap">
     <h2>Shaders &amp; VFX</h2>
-    <p>Effects built in Shader Graph and Unity's VFX tools. Each one notes how it works and what I learned building it.</p>
+    <p>Effects built in Unity Shader Graph (URP). Each one notes how it works and what I learned building it.</p>
   </div>
 
-  <!-- Featured 1: Potion -->
   <section class="feature wrap">
     <h3>Potion with Moving Liquid</h3>
-    <div class="meta">Shader Graph + C# script · URP</div>
+    <div class="meta">3 Shader Graphs (Liquid, Glass, Cork) + C# script · URP Lit</div>
     <div class="media" data-placeholder="assets/potion.mp4">
       <video src="assets/potion.mp4" autoplay muted loop playsinline></video>
     </div>
     <div class="breakdown">
-      <div><h4>Goal</h4><p>A bottle whose liquid stays level and sloshes when the bottle moves or rotates, like real liquid would.</p></div>
-      <div><h4>How it works</h4><p>The shader compares each pixel's world-space height to a fill level and cuts away everything above it, so the surface stays flat however the bottle is rotated. A C# script tracks the bottle's movement and rotation and sends "wobble" values to the material, which tilt the surface and slowly settle back.</p></div>
-      <div><h4>What I learned</h4><p>How a script and a shader talk to each other through material properties, and the difference between object space and world space in a shader.</p></div>
+      <div><h4>Goal</h4><p>A potion bottle whose liquid stays level and sloshes when the bottle moves or rotates, inside a glass bottle that bends the scene behind it.</p></div>
+      <div><h4>How it works</h4><p><strong>Liquid:</strong> the shader takes each pixel's world position relative to the object's center and compares its height to a <em>FillAmount</em> slider (Remap + Step). Everything above the fill line is cut away with alpha clipping, so the surface stays flat however the bottle rotates. <em>WobbleX / WobbleZ</em> values, set from a C# script as the bottle moves, tilt that cut plane (Rotate About Axis), and an x² term curves it like real water. Is Front Face + Branch gives the inner faces a separate top color, which fakes the liquid surface. A scrolling Voronoi pattern adds rising bubbles, and a Fresnel term shapes the color toward the edges.</p><p><strong>Glass:</strong> a transparent shader that samples Scene Color with screen UVs offset by a noise-based normal, so the background looks refracted. A Reflection Probe sample feeds Emission for reflections.</p><p><strong>Cork:</strong> a simple textured Lit material.</p></div>
+      <div><h4>What I learned</h4><ul><li>World space vs. object space, and why the liquid needs world-space height</li><li>How a C# script drives shader properties at runtime (the wobble)</li><li>Alpha clipping to cut geometry instead of making it transparent</li><li>Front vs. back faces as a cheap way to fake a surface</li><li>Refraction with Scene Color + screen position, and the Reflection Probe node</li></ul></div>
     </div>
+    <div class="nodes"><span class="tag">Position (World)</span><span class="tag">Object</span><span class="tag">Remap</span><span class="tag">Step</span><span class="tag">Rotate About Axis</span><span class="tag">Is Front Face</span><span class="tag">Branch</span><span class="tag">Voronoi</span><span class="tag">Time</span><span class="tag">Fresnel Effect</span><span class="tag">Scene Color</span><span class="tag">Screen Position</span><span class="tag">Normal From Height</span><span class="tag">Reflection Probe</span></div>
   </section>
 
-  <!-- Featured 2: Dissolve -->
   <section class="feature wrap">
     <h3>Dissolve Shader</h3>
-    <div class="meta">Shader Graph · URP</div>
+    <div class="meta">Shader Graph · URP Lit · Transparent</div>
     <div class="media" data-placeholder="assets/dissolve.mp4">
       <video src="assets/dissolve.mp4" autoplay muted loop playsinline></video>
     </div>
     <div class="breakdown">
-      <div><h4>Goal</h4><p>Make an object burn or fade away with a glowing edge, e.g. for an enemy death or a teleport.</p></div>
-      <div><h4>How it works</h4><p>A noise texture is compared against a "dissolve amount" value. Pixels below the threshold are clipped with alpha clipping, and a thin band just above it gets an emissive color, which creates the glowing edge. Animating one value drives the whole effect.</p></div>
-      <div><h4>What I learned</h4><p>Using noise as a mask, alpha clipping vs. transparency, and exposing a single parameter so the effect is easy to animate or control from code.</p></div>
+      <div><h4>Goal</h4><p>Make any object dissolve away with a colored burning edge, for example for an enemy death or a teleport, all controlled by one value.</p></div>
+      <div><h4>How it works</h4><p>A Simple Noise texture is compared against a <em>Cutoff</em> slider with a Step node. Wherever the noise is above the cutoff, alpha becomes 0 and the surface disappears. A second Step uses <em>Cutoff − EdgeSize</em>, and subtracting the two masks leaves a thin band right at the dissolving border. That band is multiplied by an HDR <em>EdgeColor</em>, the rest gets the <em>MainColor</em> (Subtract + Clamp so the two don't overlap), and both are added together. Animating Cutoff from 0 to 1 plays the whole effect.</p></div>
+      <div><h4>What I learned</h4><ul><li>Using noise as a mask to drive an effect</li><li>Step to turn a gradient into a hard black/white mask</li><li>Building an edge by subtracting two masks with a small offset</li><li>Exposing one parameter (Cutoff) so the effect is easy to animate or control from code</li><li>Rendering both faces so the inside stays visible while dissolving</li></ul></div>
     </div>
+    <div class="nodes"><span class="tag">Simple Noise</span><span class="tag">Step</span><span class="tag">Subtract</span><span class="tag">Multiply</span><span class="tag">Clamp</span><span class="tag">Add</span></div>
+    <figure class="graph"><img src="assets/dissolve-graph.png" alt="Dissolve shader graph"><figcaption>The dissolve graph: the noise mask (top) and the edge-color band (bottom)</figcaption></figure>
   </section>
 
-  <!-- Grid of other effects -->
-  <div class="grid wrap">
-
-    <div class="card">
-      <div class="media" data-placeholder="assets/hologram.mp4"><video src="assets/hologram.mp4" autoplay muted loop playsinline></video></div>
-      <div class="body">
-        <h3>Hologram</h3>
-        <div class="meta">Shader Graph · Transparent</div>
-        <p><strong>How it works:</strong> A Fresnel effect makes the edges glow brighter than the center, and scrolling scanlines are made by moving a pattern over the object's position over time. Transparency and emission give the "projected" look.</p>
-        <p><strong>Learned:</strong> Fresnel, time-based scrolling and transparent render settings.</p>
-      </div>
+  <section class="feature wrap">
+    <h3>Sci-Fi Energy Barrier</h3>
+    <div class="meta">Shader Graph · URP Unlit · Sub Graphs</div>
+    <div class="media" data-placeholder="assets/barrier.mp4">
+      <video src="assets/barrier.mp4" autoplay muted loop playsinline></video>
     </div>
-
-    <div class="card">
-      <div class="media" data-placeholder="assets/glow.mp4"><video src="assets/glow.mp4" autoplay muted loop playsinline></video></div>
-      <div class="body">
-        <h3>Glow / Emission</h3>
-        <div class="meta">Shader Graph · Post-processing</div>
-        <p><strong>How it works:</strong> HDR emission colors push values above 1, and the Bloom post-processing effect turns those bright values into a glow.</p>
-        <p><strong>Learned:</strong> HDR color, how bloom thresholds work, and setting up a URP post-processing volume.</p>
-      </div>
+    <div class="breakdown">
+      <div><h4>Goal</h4><p>A sci-fi force field with a hexagon pattern, a glowing border and moving energy waves across it.</p></div>
+      <div><h4>How it works</h4><p>The graph is built in grouped layers that are added together. <strong>Dots pattern:</strong> a hexagon Sub Graph tiled across the surface, broken up by Simple Noise and a scrolling Gradient Noise. <strong>Mask:</strong> Polar Coordinates give the distance from the center, raised to a power (<em>MaskPower</em>) so the pattern is strongest toward the edges. <strong>Border:</strong> a border texture tinted with <em>BorderColor</em>. <strong>Energy:</strong> several noise layers scroll in different directions over time (<em>EnergySpeed</em>, <em>SecEnergySpeed</em>), one distorting the UVs of the next, which creates the flowing lightning-like lines.</p></div>
+      <div><h4>What I learned</h4><ul><li>Organizing a big graph into groups and reusable Sub Graphs</li><li>Layering several effects and combining them with Add</li><li>Polar Coordinates for radial masks, and Power to control falloff</li><li>UV distortion: using one noise to push the coordinates of another</li><li>Exposing lots of parameters so artists can tune the look</li></ul></div>
     </div>
+    <div class="nodes"><span class="tag">Sub Graph (Hexagon)</span><span class="tag">Simple Noise</span><span class="tag">Gradient Noise</span><span class="tag">Tiling And Offset</span><span class="tag">Time</span><span class="tag">Polar Coordinates</span><span class="tag">Power</span><span class="tag">Fraction</span><span class="tag">Remap</span><span class="tag">Sample Texture 2D</span></div>
+  </section>
 
-    <div class="card">
-      <div class="media" data-placeholder="assets/flag.mp4"><video src="assets/flag.mp4" autoplay muted loop playsinline></video></div>
-      <div class="body">
-        <h3>Wind Flag</h3>
-        <div class="meta">Shader Graph · Vertex displacement</div>
-        <p><strong>How it works:</strong> The shader moves the mesh's vertices with a sine wave or noise over time. The UVs act as a mask so the side attached to the pole stays still and the free end moves the most.</p>
-        <p><strong>Learned:</strong> Vertex vs. fragment stages, and why the mesh needs enough subdivisions to bend smoothly.</p>
-      </div>
+  <section class="feature wrap">
+    <h3>Cartoon Water</h3>
+    <div class="meta">Shader Graph · URP Lit · Transparent</div>
+    <div class="media" data-placeholder="assets/water.mp4">
+      <video src="assets/water.mp4" autoplay muted loop playsinline></video>
     </div>
-
-    <div class="card">
-      <div class="media" data-placeholder="assets/fire.mp4"><video src="assets/fire.mp4" autoplay muted loop playsinline></video></div>
-      <div class="body">
-        <h3>Fire VFX</h3>
-        <div class="meta">Particles + Shader Graph</div>
-        <p><strong>How it works:</strong> Particles rise and fade, using a shader with scrolling noise that distorts the flame shape, plus a color gradient from bright core to dark tips.</p>
-        <p><strong>Learned:</strong> Particle lifetime/color/size curves and combining particles with custom shaders.</p>
-      </div>
+    <div class="breakdown">
+      <div><h4>Goal</h4><p>Stylized water with bright animated caustic-like ripples and a gently moving surface.</p></div>
+      <div><h4>How it works</h4><p><strong>Ripples:</strong> a Voronoi pattern (on UVs bent with Radial Shear) whose angle offset animates over time, so the cells keep shifting. Raising it to a power (<em>RippleSlimness</em>) turns the cells into thin bright lines, which are tinted with an HDR <em>RippleColor</em> and added on top of the <em>BaseColor</em>. <strong>Waves:</strong> in the vertex stage, a scrolling Gradient Noise pushes the vertices along their normals, so the mesh itself moves up and down.</p></div>
+      <div><h4>What I learned</h4><ul><li>Vertex displacement: changing the mesh shape in the shader</li><li>Animating Voronoi with Time to fake caustics</li><li>Using Power to sharpen a soft pattern into thin lines</li><li>HDR colors for bright highlights</li></ul></div>
     </div>
+    <div class="nodes"><span class="tag">Voronoi</span><span class="tag">Radial Shear</span><span class="tag">Power</span><span class="tag">Gradient Noise</span><span class="tag">Tiling And Offset</span><span class="tag">Normal Vector</span><span class="tag">Position</span><span class="tag">Time</span></div>
+  </section>
 
-    <div class="card">
-      <div class="media" data-placeholder="assets/barrier.mp4"><video src="assets/barrier.mp4" autoplay muted loop playsinline></video></div>
-      <div class="body">
-        <h3>Sci-Fi Barrier</h3>
-        <div class="meta">Shader Graph · Transparent</div>
-        <p><strong>How it works:</strong> A Fresnel rim, a scrolling pattern texture, and a glow wherever the barrier intersects other objects, found using the scene depth.</p>
-        <p><strong>Learned:</strong> Reading the depth texture to detect intersections, and layering several effects in one shader.</p>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="media" data-placeholder="assets/water.mp4"><video src="assets/water.mp4" autoplay muted loop playsinline></video></div>
-      <div class="body">
-        <h3>Cartoon Water</h3>
-        <div class="meta">Shader Graph · Stylized</div>
-        <p><strong>How it works:</strong> Color changes from shallow to deep based on depth, foam appears near shorelines and objects, and scrolling noise creates moving ripples.</p>
-        <p><strong>Learned:</strong> Depth-based effects and getting a stylized, readable look instead of a realistic one.</p>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ===================== LEARNING PROJECTS ===================== -->
   <div id="games" class="section-head wrap">
     <h2>Learning projects</h2>
-    <p>Small games I made while learning Unity's interface, physics, scripting and 2D/3D workflows.</p>
+    <p>Two small 2D games I built by following a structured Unity course, to learn the editor, C# scripting and 2D workflows.</p>
   </div>
 
   <div class="grid wrap">
@@ -223,9 +193,9 @@
       <div class="body">
         <h3>Snow Surfer</h3>
         <div class="meta">Unity 2D · C# · Physics</div>
-        <p>Choose one of two characters and ride down a snowy slope, spinning in the air to score points before the finish line.</p>
-        <p><strong>Learned:</strong> Rigidbody physics, player input, character selection, scoring, scene flow and particle effects.</p>
-        <div class="links"><!-- <a href="https://github.com/...">→ Source</a> --></div>
+        <p>Pick one of two characters and ride down a snowy slope, doing flips in the air to score points before the finish line.</p>
+        <p><strong>What I learned:</strong></p>
+        <ul><li>Sprite Shapes and Edge Colliders to build the slope</li><li>Surface Effector 2D for the sliding movement</li><li>Unity's Input System and rotating the player</li><li>Cinemachine follow camera</li><li>Finish line and crash detection, scene reloading with SceneManagement and Invoke() delays</li><li>Counting flips, a timer and power-ups using ScriptableObjects</li><li>Particle systems triggered by gameplay events</li><li>UI: anchors, pivots, layout groups and button OnClick events for character selection</li></ul>
       </div>
     </div>
 
@@ -234,17 +204,16 @@
       <div class="body">
         <h3>TileVania</h3>
         <div class="meta">Unity 2D · Tilemaps · C#</div>
-        <p>A 2D platformer: jump across platforms, collect coins, and avoid the monsters, because touching one means death.</p>
-        <p><strong>Learned:</strong> Tilemaps, sprite animation, collisions and triggers, enemy behavior, pickups and game state.</p>
-        <div class="links"><!-- <a href="https://github.com/...">→ Source</a> --></div>
+        <p>A 2D platformer: run, jump and climb ladders, collect coins, and avoid the monsters, because touching one means death.</p>
+        <p><strong>What I learned:</strong></p>
+        <ul><li>Slicing sprite sheets, Tilemaps, sorting layers and Rule Tiles</li><li>Animation states and transitions, controlled from code</li><li>Composite colliders, Physics Material 2D and ground checks with IsTouchingLayers</li><li>Player movement, sprite flipping, jumping and ladder climbing</li><li>Cinemachine confiner and state-driven cameras</li><li>Enemies, hazards, player death, shooting bullets and coin pickups</li><li>Sound effects, level loading and coroutines</li></ul>
       </div>
     </div>
-
   </div>
 
   <div class="wrap">
     <div class="note">
-      <strong>How I learn:</strong> Most of these projects started from tutorials, some combined with my own research. I used them to learn how Unity works, and for each one I made sure I understood <em>why</em> each step is there, so I can explain it and build on it. My next step is to make effects that are fully my own design.
+      <strong>How I learn:</strong> These projects were made by following tutorials, some combined with my own research. I used them to learn how Unity and Shader Graph work, and for each one I made sure I understood <em>why</em> each node and step is there, so I can explain it, tweak it and build on it. My next step is to design my own effects from scratch.
     </div>
   </div>
 
